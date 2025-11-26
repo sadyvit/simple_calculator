@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# 🧮 Calculadora em React — Implementação com Estado Encadeado
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Uma calculadora minimalista construída em **React**, focada na implementação de **estado derivado**, **operações encadeadas** e **normalização de entrada numérica**.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ⚙️ Características principais
 
-### `npm start`
+- Entrada única para números (inteiros, decimais e negativos).
+- Estados internos:
+  - `total` — acumulador principal
+  - `input` — valor digitado (raw)
+  - `pending` — operador pendente
+  - `initialized` — indica se o total já foi definido
+- Comportamento semelhante a calculadoras físicas:
+  - Primeiro operador semeia o total
+  - Encadeamento de operadores
+  - `=` aplica e limpa o operador pendente
+- Formatação numérica via `Intl.NumberFormat('pt-BR')`.
+- Tratamento para divisão por zero (operação ignorada).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🧠 Lógica das operações
 
-### `npm test`
+### `applyOperation(op)`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Normaliza e converte o input.
+- Caso seja a primeira operação, define o `total`.
+- Se existe operador pendente, aplica `compute(total, input, pending)`.
+- Registra o novo operador pendente.
 
-### `npm run build`
+### `applyEquals()`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Aplica o operador pendente, se houver.
+- Caso contrário, define o total baseado no input atual.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### `compute(a, b, op)`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Implementa as quatro operações e desvia divisão por zero.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🧪 Testes
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Arquivo: `src/components/Calculator.test.js`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Os testes cobrem:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Operações básicas
+- Encadeamento
+- Reset do input/resultado
+- Divisão por zero
+- Botão "="
+- Formatação de números grandes
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## ▶️ Como executar
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm install
+npm start
+npm test -- --watchAll=false
 
-### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📁 Estrutura principal
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+src/
+  components/
+    Calculator.jsx
+    Calculator.test.js
+    Button.jsx
+  App.js
+  App.css
+```
